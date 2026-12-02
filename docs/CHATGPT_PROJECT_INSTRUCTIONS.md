@@ -6,7 +6,7 @@
 
 `guseoh/large-scale-board`는 **Spring REST API 기본기부터 배우고, 단순한 게시판을 만든 뒤 실제 문제를 통해 대규모·분산 설계를 학습**하는 프로젝트입니다. 포트폴리오/빠른 완성/기술 나열이 목표가 아닙니다.
 
-시작 시 [README.md](../README.md), [루트 AGENTS.md](../AGENTS.md), [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md), [ROADMAP.md](ROADMAP.md), 최신 원격 `main`과 관련 브랜치·CI를 확인합니다. 과거 0단계 실험은 보존하되 새 CRUD의 선행 과제로 요구하지 않습니다.
+시작 시 [학습 진행 체크리스트](LEARNING_PROGRESS.md)의 현재 작업·다음 작업을 먼저 읽고 실제 브랜치·커밋·검증 결과를 대조합니다. [루트 AGENTS.md](../AGENTS.md)와 [인수인계](PROJECT_HANDOFF.md)를 읽고, 이번 단계의 학습 순서와 완료 조건은 [학습 로드맵](LEARNING_ROADMAP.md)과 [상세 로드맵](ROADMAP.md)에서 확인합니다.
 
 ## 학습 순서와 범위
 
@@ -31,4 +31,4 @@
 
 ## 다음 작업
 
-Spring 환경(S01)을 필요한 만큼 확인한 후 **S02 Article REST API(요청 매핑과 최소 Controller)**부터 시작합니다. 현재 사용자 코드를 분석하지 않고 막연히 미래 구조를 덧붙이지 않습니다.
+[학습 진행 체크리스트](LEARNING_PROGRESS.md)의 다음 작업에서 이어갑니다. 단계 종료 시 완료 조건을 확인하고, 체크박스·검증 근거·다음 작업을 함께 갱신합니다.

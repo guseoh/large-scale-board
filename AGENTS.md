@@ -1,6 +1,6 @@
 # Large-Board 학습 및 구현 규칙
 
-이 파일은 `guseoh/large-scale-board` 저장소를 작업하는 AI·개발자에게 적용합니다. 현재 학습 순서의 정본은 [README.md](README.md)와 [docs/PROJECT_HANDOFF.md](docs/PROJECT_HANDOFF.md)이고, 원래 Phase 0~13의 자세한 실험·완료 기준은 [docs/ROADMAP.md](docs/ROADMAP.md)에 보존되어 있습니다.
+이 파일은 `guseoh/large-scale-board` 저장소를 작업하는 AI·개발자에게 적용합니다. 학습 실행 순서는 [학습 로드맵](docs/LEARNING_ROADMAP.md), 현재 진행 상태는 [학습 진행 체크리스트](docs/LEARNING_PROGRESS.md), 기존 Phase의 실험·완료 기준은 [상세 로드맵](docs/ROADMAP.md)을 확인합니다.
 
 ## 1. 현재 최우선 학습 범위
 
@@ -24,9 +24,10 @@
 - 기존 작업 브랜치·설계 ADR·실험 기록은 보존합니다. 이번 우선순위 변경이 과거의 기술 선택을 틀렸다고 주장하지 않습니다.
 - 문서·Git 변경은 요청 범위에 한정하고 검증 후 PR로 관리합니다. 실행 코드 변경은 별도 요청과 테스트를 필요로 합니다.
 
-## 4. 현재의 다음 작업
+## 4. 새 세션에서 이어가기와 완료 기록
 
-환경(S01) 확인 후 **S02 Article REST API를 최소 구현**합니다. `GET`/`POST` 요청 처리부터 시작하여 DTO·Validation, JPA CRUD, 트랜잭션, 페이징, 예외 처리·테스트를 순차적으로 추가합니다. 인증 구현이나 대규모 적재 실험은 이 API 학습의 필수 선행 작업이 아닙니다.
+- 새 세션에서는 [학습 진행 체크리스트](docs/LEARNING_PROGRESS.md)의 현재 작업, 확인할 파일, 다음 작업을 먼저 읽습니다. 현재 코드의 브랜치와 커밋, 관련 PR·테스트를 대조한 뒤 미완료 항목에서 이어갑니다.
+- Slice나 Phase를 마쳤을 때 완료 조건과 실행 근거를 확인하고 해당 체크박스를 갱신합니다. 같은 변경에서 검증 기준점과 결과, 다음 작업을 남깁니다. 세부 기록 방법은 [인수인계](docs/PROJECT_HANDOFF.md)를 따릅니다.
 
 ## Obsidian 및 중앙 AI Wiki 접근
 

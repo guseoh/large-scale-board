@@ -2,6 +2,13 @@
 
 > 현행 규칙: 2026-11-21. 실제 설계·실험 이력은 [README](../README.md), [ROADMAP](ROADMAP.md), 프로젝트 [GitHub Wiki](https://github.com/guseoh/large-scale-board/wiki)에 보존합니다.
 
+## 다른 세션에서 이어가기
+
+1. [학습 진행 체크리스트](LEARNING_PROGRESS.md) 상단의 현재 작업과 다음 작업을 읽습니다.
+2. 로컬 또는 원격의 실제 브랜치와 커밋, 관련 PR·테스트 결과를 대조합니다. 진행 중인 PR에 진행표가 갱신되어 있다면 해당 브랜치와 기준 커밋을 확인합니다.
+3. [학습 로드맵](LEARNING_ROADMAP.md)에서 이번 Slice의 학습 내용과 완료 조건을 확인하고 이어갑니다.
+4. 해당 단계의 검증을 마치면 체크박스, 테스트한 브랜치·커밋, 명령 또는 결과 링크, 다음 작업을 체크리스트에 함께 갱신합니다.
+
 ## 현재 우선순위: Spring REST API 기본기
 
 목표는 **단순한 Article REST API를 직접 작성하고, HTTP 요청부터 DB 저장·응답까지의 동작을 설명할 수 있는 상태**입니다. 대용량/분산 실험은 이 기초가 안정된 뒤 진행합니다.
@@ -48,4 +55,4 @@ S01 현재 Spring 환경 확인(필요한 만큼만)
 - 2026-11-19 확인된 `main` CI 성공과 1-A/1-B-3 실험 기록은 기초 API 완료의 증거가 아닙니다. `phase/1b-signup`의 미완성 브랜치와 기존 Wiki 인수인계는 과거/별도 작업의 근거로 보존합니다.
 - 기존 환경(Windows·IntelliJ·PowerShell, Java 21, Spring Boot 4.1.0, Gradle 9.5.1, MySQL 8.4)을 유지합니다. 테스트에 Docker가 필요하며 개발 DB의 `ddl-auto=create`는 데이터를 초기화할 수 있습니다.
 - 일반 개발 커밋·푸시는 사용자가 수행합니다. 명시적으로 요청한 Git 문서 작업은 별도 브랜치·PR로 검증해 처리할 수 있습니다. 중요한 실험은 해당 프로젝트 GitHub Wiki에, 공통 장기 기억은 `guseoh/cs/Wiki`에 근거와 상태를 분리해 기록합니다.
-- 새 세션에서는 최신 `main`, 열린 브랜치/PR/Issue, README, 이 문서 및 관련 실험 문서를 확인합니다. **다음은 S01 간단 점검 후 S02 Article Controller**입니다. 사용자 지시 없는 기존 기능 삭제/리팩터링은 금지합니다.
+- 최신 작업과 검증 기록은 [학습 진행 체크리스트](LEARNING_PROGRESS.md)를 따릅니다. 사용자 지시 없는 기존 기능 삭제/리팩터링은 금지합니다.
