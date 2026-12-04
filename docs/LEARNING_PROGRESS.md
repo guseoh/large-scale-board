@@ -6,11 +6,13 @@
 
 | 항목 | 현재 기록 |
 | --- | --- |
-| 현재 작업 | **S01 · 초기화한 `main` 실행 환경 확인** |
-| 코드 기준 | `main`의 Java 21·Spring Boot·MySQL 최소 골격입니다. 환경 검증을 마친 커밋은 아래 검증 기록에 남깁니다. |
-| 확인할 파일 | [빌드 설정](../build.gradle), [Docker Compose](../compose.yaml), [앱 설정](../src/main/resources/application.yaml) |
-| 완료 조건 | Java 21과 Gradle Wrapper로 앱을 기동하고, Actuator에서 앱과 MySQL이 모두 `UP`인지 확인합니다. |
-| 다음 작업 | S01 결과를 남긴 뒤 게시글 생성·상세 조회 Slice를 직접 구현합니다. |
+| 현재 작업 | **게시글 수정·삭제·목록 Slice · S05, S04·S07 후속 검증** |
+| 코드 기준 | `main`의 `f566abe` 기반 작업 트리에서 게시글 생성·상세 조회를 검증했습니다. |
+| 확인할 범위 | [학습 로드맵의 게시글 수정·삭제·목록](LEARNING_ROADMAP.md#전체-진행-순서) |
+| 완료 조건 | 수정·삭제 후 DB 상태, 일정한 목록 정렬과 페이지 경계, 변경 트랜잭션 실패 시 롤백을 확인합니다. |
+| 다음 작업 | 게시글 수정·삭제와 정렬된 페이지 목록을 직접 구현하고 검증합니다. |
+
+### S01 재현 방법
 
 Windows PowerShell에서 프로젝트 루트 기준으로 실행합니다. `JAVA_HOME`이 JDK 21을 가리키는지 확인합니다.
 
@@ -36,16 +38,17 @@ $health.components.db.status
 2. **Slice를 마칠 때** 코드가 동작하는 요청이나 테스트와 실패 조건을 확인합니다. Phase는 [상세 로드맵](ROADMAP.md)의 해당 완료 조건과 실험 근거를 대조해 모두 충족했을 때 `[x]`로 체크합니다. 일부 구현·미실행·미검증이면 `[ ]`를 유지하고 확인한 범위와 보류 이유를 기록합니다.
 3. **작업을 마치거나 넘길 때** 체크박스, 검증 기록, 다음 작업을 함께 갱신합니다. 확인한 `main` 커밋과 재현 명령을 남깁니다.
 4. **검증 범위를 기록합니다.** 기능 테스트, 성능·장애 실험, 실제 배포는 각자의 결과를 남깁니다. 재사용하는 실험은 당시 환경과 근거를 연결합니다. 여러 구간에서 Phase가 언급될 수 있으므로 완료 상태는 이 체크리스트에서 관리합니다.
+5. **일상적인 Slice 검증**에서는 실행 중인 개발용 MySQL을 재사용하고 앱을 호스트에서 실행합니다. 변경에 필요한 테스트와 HTTP·DB 확인부터 수행합니다. Docker 이미지나 전체 빌드는 해당 변경의 검증 목적에 맞춰 실행합니다.
 
 ## Spring REST API 기본기
 
-- [ ] **S01 · 개발 환경 확인** — Java 21과 Docker, 앱 기동, MySQL 왕복을 확인합니다.
-- [ ] **S02 · HTTP API** — 게시글 생성 201과 Location, 상세 조회 200·404를 확인합니다.
-- [ ] **S03 · DTO·Validation** — 입력과 응답 모델을 확인하고 잘못된 요청에서 저장이 일어나지 않는지 검증합니다.
-- [ ] **S04 · JPA·MySQL·트랜잭션** — 엔티티 매핑, 등록 SQL, DB 행, 변경 실패 시 롤백을 확인합니다.
+- [x] **S01 · 개발 환경 확인** — Java 21과 Docker, 앱 기동, MySQL 왕복을 확인합니다.
+- [x] **S02 · HTTP API** — 게시글 생성 201과 Location, 상세 조회 200·404를 확인합니다.
+- [x] **S03 · DTO·Validation** — 입력과 응답 모델을 확인하고 잘못된 요청에서 저장이 일어나지 않는지 검증합니다.
+- [ ] **S04 · JPA·MySQL·트랜잭션** — 생성·조회 매핑과 DB 저장 행을 확인했습니다. 등록 SQL 관찰과 변경 실패 시 롤백 검증이 남았습니다.
 - [ ] **S05 · 수정·삭제·목록** — 수정·삭제 후 DB 상태와 페이지 경계·고정 정렬을 검증합니다.
 - [ ] **S06 · 회원·인증·인가** — 가입·로그인·로그아웃과 권한별 쓰기 동작을 새 구현에서 검증합니다.
-- [ ] **S07 · 오류 응답** — Validation 실패, 없는 리소스, 인증·인가 오류별 응답과 정보 노출 여부를 확인합니다.
+- [ ] **S07 · 오류 응답** — 잘못된 입력 `400`과 없는 게시글 `404`를 확인했습니다. 권한 오류와 응답의 정보 노출 검증이 남았습니다.
 - [ ] **S08 · 기능 통합 검증** — 컨트롤러·MySQL 통합 테스트, SQL·Actuator를 확인하고 해당 테스트 결과를 남깁니다.
 
 ## 기존 Phase 0~13
@@ -83,6 +86,7 @@ Phase 번호와 명칭은 저장소의 [Phase 0~13 상세 로드맵](ROADMAP.md)
 | --- | --- | --- | --- |
 | 2026-11-12 · Phase 0 | 기존 기반과 측정·장애 실험. 병합 커밋 [3b8bfa6](https://github.com/guseoh/large-scale-board/commit/3b8bfa66f5b478cc5f09ee6ccf51254ca08ba4ed) | [PR #4](https://github.com/guseoh/large-scale-board/pull/4), [적재 #2](https://github.com/guseoh/large-scale-board/issues/2), [MySQL 중단 #3](https://github.com/guseoh/large-scale-board/issues/3) | 당시 조건에서 검증한 결과입니다. 새 환경의 연결 확인은 S01에서 진행합니다. |
 | 2026-11-19 · 회원·트랜잭션 일부 | 회원 엔티티, 비밀번호 인코더, 트랜잭션 실험. 병합 커밋 [5631212](https://github.com/guseoh/large-scale-board/commit/56312124163122bcf488f184bd2b474a748999d3) | [PR #5](https://github.com/guseoh/large-scale-board/pull/5)에 테스트 72개 통과 기록 | S06의 가입·로그인 HTTP 흐름 및 권한 테스트는 별도 확인이 필요합니다. |
-| 새 `main` · S01 | 앱·MySQL 연결 검증 대기 | 실행 명령과 상태를 확인 후 기록 | 게시글 생성·상세 조회 |
+| 2026-12-04 · S01 | `main` · [`f566abe`](https://github.com/guseoh/large-scale-board/commit/f566abebaf42d8786a2d52880cf067f9cb0d091c) | Gradle 9.5.1·Java 21.0.12, Docker 엔진 29.9.3, MySQL 8.4.11 healthy. `gradlew.bat bootRun --offline --console=plain`으로 기동 후 `curl.exe --noproxy "*" http://127.0.0.1:8081/actuator/health`에서 HTTP 200, 앱·DB 모두 UP. | 게시글 생성·상세 조회 |
 
 이후에는 같은 형식으로 날짜, 단계, 테스트한 커밋·환경, 실행 명령 또는 PR·CI·실험 링크, 결과, 남은 작업을 한 줄씩 추가합니다.
+| 2026-12-04 · 게시글 생성·상세 조회 | `main`의 `f566abe` 기반 작업 트리 · Java 21, 기존 MySQL 컨테이너 재사용 | 호스트 `gradlew.bat bootRun --offline --console=plain`으로 기동. 생성 `201`과 `Location`, 상세 `200`, 요청·응답·MySQL 저장값 일치, 공백 제목·잘못된 ID `400`, 없는 글 `404`, 실패 요청 전후 행 수 유지 확인. 검증용 행을 정리했습니다. | 수정·삭제·목록 Slice |

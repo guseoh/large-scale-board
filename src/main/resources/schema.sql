@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS articles
+(
+    id      BIGINT       NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    title   VARCHAR(100) NOT NULL,
+    content LONGTEXT     NOT NULL
+    );
