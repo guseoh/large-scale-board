@@ -1,11 +1,11 @@
 # Large-Board 학습 프로젝트 인수인계
 
-> 현행 규칙: 2026-11-21. 실제 설계·실험 이력은 [README](../README.md), [ROADMAP](ROADMAP.md), 프로젝트 [GitHub Wiki](https://github.com/guseoh/large-scale-board/wiki)에 보존합니다.
+> 현행 규칙: 2026-12-04. 실제 설계·실험 이력은 [README](../README.md), [ROADMAP](ROADMAP.md), 프로젝트 [GitHub Wiki](https://github.com/guseoh/large-scale-board/wiki)에 보존합니다.
 
 ## 다른 세션에서 이어가기
 
 1. [학습 진행 체크리스트](LEARNING_PROGRESS.md) 상단의 현재 작업과 다음 작업을 읽습니다.
-2. 로컬 또는 원격의 실제 브랜치와 커밋, 관련 PR·테스트 결과를 대조합니다. 진행 중인 PR에 진행표가 갱신되어 있다면 해당 브랜치와 기준 커밋을 확인합니다.
+2. `main`의 실제 커밋과 최근 검증 결과를 대조합니다.
 3. [학습 로드맵](LEARNING_ROADMAP.md)에서 이번 Slice의 학습 내용과 완료 조건을 확인하고 이어갑니다.
 4. 해당 단계의 검증을 마치면 체크박스, 테스트한 브랜치·커밋, 명령 또는 결과 링크, 다음 작업을 체크리스트에 함께 갱신합니다.
 
@@ -30,7 +30,7 @@ S01 현재 Spring 환경 확인(필요한 만큼만)
 ## 초반 구현을 작게 유지하는 규칙
 
 - Article 한 기능의 **Controller → Service → Repository → DB** 흐름부터 구현합니다. 소규모에 맞는 DTO·엔티티·검증·트랜잭션을 사용하고, 인터페이스·추상화·계층을 무조건 추가하지 않습니다.
-- 처음부터 Snowflake/`Persistable`/`BaseEntity`에 Article을 의존시키지 않습니다. 우선 Spring Data JPA의 기본 ID 전략과 SQL을 직접 확인합니다. 기존 라이브러리와 실험 데이터는 삭제하지 않습니다.
+- 처음부터 Snowflake/`Persistable`/`BaseEntity`에 Article을 의존시키지 않습니다. 우선 Spring Data JPA의 기본 ID 전략과 SQL을 직접 확인합니다. 이전 실험에 사용한 라이브러리와 데이터는 당시 기록을 참고합니다.
 - 예외 처리는 필요한 비즈니스 오류와 입력 검증부터 시작하고, Spring MVC가 이미 제공하는 기본 처리를 재사용합니다. 모든 오류의 근본 원인 탐색, 불필요한 null 검증, 광범위한 400 세분화, 전역 엄격 JSON 설정은 명확한 계약/문제 없이 만들지 않습니다.
 - **기본 안전은 유지합니다:** 올바른 요청 검증, DB 무결성 제약, 적절한 트랜잭션 경계, 필요한 인증·인가, 민감 정보 비노출, 오류 시 정상 성공을 가장하지 않기.
 - Snowflake/대량 적재/Prometheus·Grafana/모니터링/장애 훈련/샤딩/CQRS는 고급 학습 자산입니다. 구현 필요를 실험으로 확인하거나 해당 실험을 학습 목표로 선택했을 때만 적용합니다.
@@ -49,10 +49,9 @@ S01 현재 Spring 환경 확인(필요한 만큼만)
 
 그 후 `현재 구조 → 문제 재현 → 측정 기준선 → 원인 가설 → 대안과 Trade-off → 사용자 선택 → 직접 구현 → 재측정/장애 실험` 순서로 진행합니다. 새로운 인프라를 미리 도입하지 않습니다. Phase 완료는 [ROADMAP](ROADMAP.md)의 각 실험 완료 조건으로 판단합니다.
 
-## 기존 구현과 Git·Wiki의 경계
+## 초기화 이후의 작업 방식
 
-- 현재 `main`에는 Snowflake, `Member`, `BaseEntity`, 로깅, 오류 처리, DB 환경, `datagen`, 메트릭과 실험 테스트가 있습니다. **Article CRUD는 아직 main에서 확인되지 않습니다.**
-- 2026-11-19 확인된 `main` CI 성공과 1-A/1-B-3 실험 기록은 기초 API 완료의 증거가 아닙니다. `phase/1b-signup`의 미완성 브랜치와 기존 Wiki 인수인계는 과거/별도 작업의 근거로 보존합니다.
-- 기존 환경(Windows·IntelliJ·PowerShell, Java 21, Spring Boot 4.1.0, Gradle 9.5.1, MySQL 8.4)을 유지합니다. 테스트에 Docker가 필요하며 개발 DB의 `ddl-auto=create`는 데이터를 초기화할 수 있습니다.
-- 일반 개발 커밋·푸시는 사용자가 수행합니다. 명시적으로 요청한 Git 문서 작업은 별도 브랜치·PR로 검증해 처리할 수 있습니다. 중요한 실험은 해당 프로젝트 GitHub Wiki에, 공통 장기 기억은 `guseoh/cs/Wiki`에 근거와 상태를 분리해 기록합니다.
-- 최신 작업과 검증 기록은 [학습 진행 체크리스트](LEARNING_PROGRESS.md)를 따릅니다. 사용자 지시 없는 기존 기능 삭제/리팩터링은 금지합니다.
+- 학습 코드와 진행표는 `main`에서 관리합니다. 사용자가 구현하고 실행한 결과를 진행표에 기록합니다.
+- 3일은 REST API·JPA·인증과 작성자 권한에 집중하는 목표입니다. 진행표에서 검증이 끝난 Slice의 다음 작업을 이어갑니다.
+- S01은 새 개발 MySQL과 Actuator 상태로 검증합니다. 초기화 전 회원·트랜잭션과 Phase 0 실험 근거는 Git 이력, Issue, Wiki에서 확인합니다.
+- 고급 실험에서는 재현 코드와 측정을 먼저 준비합니다. 결과를 비교하고 사용자가 설계를 선택하면 채택한 대안의 구현을 안내합니다.
