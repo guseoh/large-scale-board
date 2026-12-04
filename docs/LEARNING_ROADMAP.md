@@ -4,7 +4,7 @@
 
 **이어서 진행할 때**는 [학습 진행 체크리스트](LEARNING_PROGRESS.md)에서 완료 상태, 검증 근거와 다음 작업을 확인합니다.
 
-이 실행표는 기존 Phase 0~13과 커뮤니티 확장 후보를 연결합니다. 초기 집중 구간은 S01부터 게시글 REST API·JPA·인증/인가 검증까지입니다. 3일은 집중 학습 목표이며, 완료 조건을 충족하는 속도에 맞춰 이어갑니다.
+이 실행표는 기존 Phase 0~13과 커뮤니티 확장 후보를 연결합니다. 초기 집중 구간은 S01부터 게시글 REST API·JPA·인증/인가 검증까지입니다. 각 Slice의 완료 조건을 확인한 뒤 다음 작업을 이어갑니다.
 
 ## 전체 진행 순서
 
@@ -107,7 +107,7 @@
 ## 참고 근거
 
 - [저장소 구현 원칙과 S01~S08](../README.md) · [Phase 0~13 상세 로드맵](ROADMAP.md) · [프로젝트 인수인계](PROJECT_HANDOFF.md)
-- [채용 요건 및 도메인 확장 결정](https://github.com/guseoh/cs/pull/129) · [기존 3일 집중 계획](https://github.com/guseoh/large-scale-board/pull/10)
+- [채용 요건 및 도메인 확장 결정](https://github.com/guseoh/cs/pull/129) · [12월 학습 로드맵 변경](https://github.com/guseoh/large-scale-board/pull/10)
 - [네이버웹툰 백엔드 신입](https://recruit.navercorp.com/rcrt/view.do?annoId=30005648&lang=ko) · [오픈서베이 백엔드 신입](https://career.opensurvey.io/job_posting/PS3mIgeM) · [인딥에이아이 SI 1~3년](https://zighang.com/recruitment/4dc158c2-166c-41ab-976b-b003bafeeee8) · [더즌 정산](https://www.wanted.co.kr/wd/279985)
 - [Spring MVC 테스트](https://docs.spring.io/spring-framework/reference/testing/mockmvc/overview.html) · [Spring Security 인가](https://docs.spring.io/spring-security/reference/servlet/authorization/authorize-http-requests.html) · [InnoDB 잠금 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html)
 - [Transactional Outbox](https://microservices.io/patterns/data/transactional-outbox.html) · [Spring Batch 재시작](https://docs.spring.io/spring-batch/reference/step/chunk-oriented-processing/restart.html)
