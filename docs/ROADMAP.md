@@ -8,7 +8,7 @@
 
 ---
 
-> **2026-11-21 현행 진행 규칙:** 현재는 Spring REST API 기초 S01~S08(Article CRUD·DTO·Validation·JPA 기초·트랜잭션·페이징·기본 예외·테스트)를 최우선으로 합니다. 아래 Project Design Baseline은 **대규모 실험 단계 진입 시** 필요한 수준으로 수행합니다. 기초 REST API 구현 전에 전체 Domain Map·ERD·NFR·샤딩 설계를 완성하거나 기존 Snowflake/관측 체계를 의무적으로 적용하지 않습니다. 아래 Phase 0~13의 실험 목표와 완료 기준은 **장기 로드맵으로 그대로 보존**합니다. 과거 완료된 실험을 다시 완료 처리하거나 무조건 재실행하지 않습니다. 상세 지침은 [README](../README.md)와 [PROJECT_HANDOFF](PROJECT_HANDOFF.md)를 따릅니다.
+> **2026-12-16 진행 순서 개정:** 실제 강의 순서와 Slice는 [C01~C18 통합 강의 로드맵](LEARNING_ROADMAP.md), 강의 형식은 [PROJECT_HANDOFF](PROJECT_HANDOFF.md)를 따른다. 이 문서의 Phase 0~13 원래 학습·실험·완료 기준은 보존한다. Phase 번호는 실험 계약이며 새 Chapter의 순서와 일치할 필요는 없다. 전체 Domain Map·ERD·분산 설계를 진입 조건으로 삼지 않고 현재 기능에 필요한 관계·제약만 정의한다. 과거 실험은 해당 환경의 증거로 재사용하되 새 코드의 성능·완료로 추정하지 않는다. 이전 진행 규칙은 [개정 전 원본](https://github.com/guseoh/large-scale-board/blob/1e4352d91517c0edf8b6169bf9444b372c24a58d/docs/ROADMAP.md)에서 확인할 수 있다.
 
 ## Project Design Baseline
 
