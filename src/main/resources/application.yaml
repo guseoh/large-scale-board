@@ -7,10 +7,11 @@ spring:
     password: ${LEARNING_DB_PASSWORD:local-board-password}
   jpa:
     hibernate:
-      ddl-auto: none
+      ddl-auto: validate
   sql:
     init:
       mode: always
+      schema-locations: classpath:schema.sql
 
 server:
   address: ${SERVER_ADDRESS:127.0.0.1}
