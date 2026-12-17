@@ -13,6 +13,7 @@
 - Article, Member, Comment, Like, View, Ranking, Query/Read Model을 기본 축으로 둔다. 실제 요구에 따라 Outbox, 통계, 검색용 파생 데이터 등을 추가한다.
 - JPA 연관관계 종류·ERD 설계를 모두 경험하려고 테이블을 늘리지 않는다. 실제 소유권·무결성·삭제 규칙·트랜잭션을 보호하며 필요한 관계만 모델링한다. 복잡한 매핑/ERD 학습은 별도 JPA·DB 트랙에서 한다.
 - Lombok을 적용한다. Java 21·현행 Spring Boot/Gradle을 시작 기준으로 삼고 버전과 설정을 확인한 후 변경한다. record DTO는 그대로 써도 된다.
+- 기능 범위는 단계적으로 확장하되 현재 요구의 코드 품질은 처음부터 확보한다. [품질 게이트](PROJECT_HANDOFF.md#3-권장-코드-및-품질-게이트)를 따른다. Flyway는 사용하지 않으며 명시적 초기 DDL과 필요한 변경 SQL을 관리한다. Docker 및 Docker 의존 신규 실습은 후속 단계에 도입하고 초기에는 기존에 접근 가능한 MySQL과 호스트 앱으로 검증한다. 기존 실험 기록은 보존한다.
 - 기술은 각 장의 문제와 연결한다. 단일 DB → 성능 한계 → Redis/Kafka → 조회 모델 → DB 확장 → 서비스 경계 → 운영 순으로 발전한다. 후보 기술 실습은 격리하고 기본 경로에는 채택한 구현만 남긴다.
 - 핵심 Chapter는 모두 학습하되 모든 후보 기술을 한 제품에 상시 설치하는 것은 아니다. 비교 대상으로 표시된 대안도 필요한 범위에서 작은 실행 예제/격리 실험으로 경험한다. 선택 확장으로 본문 진행을 막지 않는다.
 
@@ -50,7 +51,7 @@
 | Slice | 수업 | 핵심 구현·실험 |
 | --- | --- | --- |
 | C01-S01 | 기준점 확인·Lombok 전환 | 현재 코드/설정과 Java 21·Gradle·MySQL 확인. Lombok compileOnly/annotationProcessor 및 테스트 설정, @Getter·@RequiredArgsConstructor·제한된 기본 생성자 적용. record DTO 유지. |
-| C01-S02 | DB 스키마와 통합 테스트 기반 | Docker Compose·환경변수·명시적 DDL 관리(Flyway 후보), 기존 볼륨/스키마 기준 확인 후 마이그레이션. JUnit·Testcontainers·Actuator·간단한 SQL/HTTP 지표. |
+| C01-S02 | DB 스키마와 통합 테스트 기반 | 호스트 앱·사용 가능한 MySQL·환경변수, 명시적 DDL/변경 SQL 관리 및 기존 스키마·데이터 확인(Flyway 미사용). JUnit·격리 테스트 DB·Actuator·간단한 SQL/HTTP 지표. Docker/Testcontainers 신규 도입은 후속 단계. |
 | C01-S03 | 서버 구조와 관측 기준 | Monolith, MSA, scale-up/out, LB, 상태 공유를 현재 단일 앱과 대비. k6 스모크와 환경/버전 기록. |
 
 - **장 완료 기준:** Lombok 빌드·기존 생성/조회 계약 유지, 앱·DB 건강 상태 및 테스트 DB 연결; 기존 데이터 손실 없음.
@@ -338,6 +339,6 @@ Chapter 완료와 Phase 완료는 구분한다. Phase는 [기존 상세 로드�
 
 ## 이전 진행과 이어가기
 
-기존 S01~S08은 폐기하지 않는다. S01→C01, S02~S05/S07/S08→C02(기반 테스트는 C01), S06→C03에 대응한다. S01~S03 및 생성·상세 검증 기록은 [진행표](LEARNING_PROGRESS.md)에 보존한다. 다음 수업은 C01-S01 Lombok 전환이고 기존 동작 확인 후 C01 나머지와 C02의 미완료 수정·삭제·목록으로 넘어간다. 이미 확보한 근거는 재사용하고 새 변경이 영향을 주는 범위만 확인한다. 기존 16단계 커뮤니티 확장안의 상세 설계는 [개정 전 원본](https://github.com/guseoh/large-scale-board/blob/1e4352d91517c0edf8b6169bf9444b372c24a58d/docs/LEARNING_ROADMAP.md)에서 확인할 수 있다.
+기존 S01~S08은 폐기하지 않는다. S01→C01, S02~S05/S07/S08→C02(기반 테스트는 C01), S06→C03에 대응한다. S01~S03 및 생성·상세 검증 기록은 [진행표](LEARNING_PROGRESS.md)에 보존한다. 실제 다음 수업은 최신 [진행표](LEARNING_PROGRESS.md)와 소스/검증 상태를 대조해 결정한다. 원격 기준점을 확인하고 이미 구현된 코드를 불필요하게 재작성하지 않는다. 이미 확보한 근거는 재사용하고 새 변경이 영향을 주는 범위만 확인한다. 기존 16단계 커뮤니티 확장안의 상세 설계는 [개정 전 원본](https://github.com/guseoh/large-scale-board/blob/1e4352d91517c0edf8b6169bf9444b372c24a58d/docs/LEARNING_ROADMAP.md)에서 확인할 수 있다.
 
 **강의와 Slice 운영:** [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md). **채팅용 지침:** [CHATGPT_PROJECT_INSTRUCTIONS.md](CHATGPT_PROJECT_INSTRUCTIONS.md).

@@ -21,7 +21,7 @@
 
 ## 학습 방식
 
-- **완성 코드 중심:** 파일별 권장 코드와 코드 바로 아래 해설을 읽고 직접 구현합니다.
+- **완성 코드 중심:** 객체지향 설계·SOLID·Spring 관례·필요한 방어/예외/정합성/테스트 기준을 코드 제시 전 검토하고, 파일별 권장 코드와 해설을 읽고 직접 구현합니다. 기능 범위는 점진적으로 확장하되 당시 요구의 구현 품질은 타협하지 않습니다.
 - **점진적 발전:** 기준선 구현 → 문제 재현 → 대안 비교 → 동일 조건에서 재측정 → 설계 판단.
 - **선택적 심화:** JPA 연관관계와 ERD는 별도 학습으로 다루고, 관심 있는 기술·실험은 기술 블로그에서 심화합니다.
 
@@ -29,11 +29,11 @@
 
 | 구분 | 학습 기술 |
 | --- | --- |
-| 기반 | Java 21, Spring Boot, Spring MVC, Spring Data JPA, MySQL, Gradle, Docker |
+| 기반 | Java 21, Spring Boot, Spring MVC, Spring Data JPA, MySQL, Gradle |
 | 기능 확장 | Lombok, Spring Security, Querydsl, MyBatis, Redis, Kafka, Spring Batch, OpenSearch |
-| 성능·운영 | Testcontainers, k6, Actuator, Micrometer, Prometheus, Grafana, OpenTelemetry, Loki, Tempo, GitHub Actions |
+| 성능·운영 | Docker(후속), Testcontainers(후속), k6, Actuator, Micrometer, Prometheus, Grafana, OpenTelemetry, Loki, Tempo, GitHub Actions |
 
-기반 이후의 기술은 각 Slice에서 필요할 때 도입하는 학습 예정 범위입니다. 실제 의존성과 구현·검증 상태는 현재 코드 및 [진행표](docs/LEARNING_PROGRESS.md)를 기준으로 확인합니다.
+Flyway는 도입하지 않고 명시적 SQL DDL 및 필요한 변경 SQL로 스키마를 관리합니다. Docker 및 Docker 의존 신규 실습은 후속 단계에서 도입합니다. 기존 Compose 파일은 보존합니다. 기반 이후의 기술은 각 Slice에서 필요할 때 도입하는 학습 예정 범위입니다. 실제 의존성과 구현·검증 상태는 현재 코드 및 [진행표](docs/LEARNING_PROGRESS.md)를 기준으로 확인합니다.
 
 ## 문서
 
