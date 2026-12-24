@@ -43,7 +43,7 @@ Flyway는 도입하지 않고 명시적 SQL DDL 및 필요한 변경 SQL로 스�
 | [학습 로드맵](docs/LEARNING_ROADMAP.md) | Chapter별 통합 학습 범위 및 완료 기준 |
 | [학습 진행표](docs/LEARNING_PROGRESS.md) | 현재 진도, 검증 결과 및 다음 작업 |
 | [강의 진행 지침](docs/PROJECT_HANDOFF.md) | Chapter 학습 방식 및 파일별 상세 코드 설명 형식 |
-| [ChatGPT 프로젝트 지침](docs/CHATGPT_PROJECT_INSTRUCTIONS.md) | 채팅용 지침 참고본 |
+| [공통 학습 지침](docs/LEARNING_INSTRUCTIONS.md) | 도구·환경에 독립적인 학습 지침 |
 | [Phase 0–13 상세 로드맵](docs/ROADMAP.md) | 기존 실험 목표 및 검증 조건 |
 | [AGENTS.md](AGENTS.md) | AI와 사용자 역할 |
 | [Wiki](https://github.com/guseoh/large-scale-board/wiki) | 설계 결정, 실험, 인수인계 및 이전 기록 |

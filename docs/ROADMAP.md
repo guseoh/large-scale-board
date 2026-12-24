@@ -3,8 +3,8 @@
 이 문서는 기존 README의 **Phase 0~13 학습·실습, 관측·성능 검증, 완료 조건을 원문 그대로 보존**한다. Phase 번호와 학습 범위는 변경하지 않는다.
 
 - [README — 프로젝트 개요와 현재 단계](../README.md)
-- [PROJECT_HANDOFF — 채팅 학습 진행 방식](PROJECT_HANDOFF.md)
-- [ChatGPT 프로젝트 지침 참고본](CHATGPT_PROJECT_INSTRUCTIONS.md)
+- [PROJECT_HANDOFF — 학습 진행 방식](PROJECT_HANDOFF.md)
+- [공통 학습 지침](LEARNING_INSTRUCTIONS.md)
 
 ---
 
