@@ -3,12 +3,12 @@
 이 문서는 기존 README의 **Phase 0~13 학습·실습, 관측·성능 검증, 완료 조건을 원문 그대로 보존**한다. Phase 번호와 학습 범위는 변경하지 않는다.
 
 - [README — 프로젝트 개요와 현재 단계](../README.md)
-- [PROJECT_HANDOFF — 채팅 학습 진행 방식](PROJECT_HANDOFF.md)
-- [ChatGPT 프로젝트 지침 참고본](CHATGPT_PROJECT_INSTRUCTIONS.md)
+- [PROJECT_HANDOFF — 학습 진행 방식](PROJECT_HANDOFF.md)
+- [공통 학습 지침](LEARNING_INSTRUCTIONS.md)
 
 ---
 
-> **2026-12-16 진행 순서 개정:** 실제 강의 순서와 Slice는 [C01~C18 통합 강의 로드맵](LEARNING_ROADMAP.md), 강의 형식은 [PROJECT_HANDOFF](PROJECT_HANDOFF.md)를 따른다. 이 문서의 Phase 0~13 원래 학습·실험·완료 기준은 보존한다. Phase 번호는 실험 계약이며 새 Chapter의 순서와 일치할 필요는 없다. 전체 Domain Map·ERD·분산 설계를 진입 조건으로 삼지 않고 현재 기능에 필요한 관계·제약만 정의한다. 과거 실험은 해당 환경의 증거로 재사용하되 새 코드의 성능·완료로 추정하지 않는다. 이전 진행 규칙은 [개정 전 원본](https://github.com/guseoh/large-scale-board/blob/1e4352d91517c0edf8b6169bf9444b372c24a58d/docs/ROADMAP.md)에서 확인할 수 있다.
+> **2026-12-24 진행 순서 개정:** 공식 Slice를 폐지하고 실제 학습 순서는 [C01~C18 통합 강의 로드맵](LEARNING_ROADMAP.md), Chapter 및 상세 코드 설명 형식은 [PROJECT_HANDOFF](PROJECT_HANDOFF.md)를 따른다. 이 문서의 Phase 0~13 원래 학습·실험·완료 기준은 보존한다. Phase 번호는 실험 계약이며 새 Chapter의 순서와 일치할 필요는 없다. 전체 Domain Map·ERD·분산 설계를 진입 조건으로 삼지 않고 현재 기능에 필요한 관계·제약만 정의한다. 과거 실험은 해당 환경의 증거로 재사용하되 새 코드의 성능·완료로 추정하지 않는다. 이전 진행 규칙은 [개정 전 원본](https://github.com/guseoh/large-scale-board/blob/1e4352d91517c0edf8b6169bf9444b372c24a58d/docs/ROADMAP.md)에서 확인할 수 있다.
 
 ## Project Design Baseline
 
