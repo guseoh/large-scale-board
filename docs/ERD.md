@@ -4,35 +4,9 @@
 
 ## 현재 스키마
 
-저장소의 [schema.sql](../src/main/resources/schema.sql)에 정의된 구조로, 실행 중인 DB를 직접 확인한 결과는 아니다.
+직접 구현을 위해 기존 DDL과 엔티티를 제거했다. 현재 저장소에는 업무 테이블 정의가 없다. 실제 MySQL 데이터는 초기화하지 않았으므로 기존 DB에 과거 테이블이 남아 있을 수 있다.
 
-```mermaid
-erDiagram
-    members o|--o{ articles : writes
-    members {
-        BIGINT id PK
-        VARCHAR email UK
-        VARCHAR password_hash
-    }
-    articles {
-        BIGINT id PK
-        VARCHAR title
-        LONGTEXT content
-        BIGINT author_id FK
-    }
-```
-
-| 테이블 | 컬럼 | 타입 | 제약 |
-| --- | --- | --- | --- |
-| members | id | BIGINT | PK, AUTO_INCREMENT |
-| members | email | VARCHAR(254) | NOT NULL, UNIQUE, utf8mb4_bin |
-| members | password_hash | VARCHAR(255) | NOT NULL |
-| articles | id | BIGINT | PK, AUTO_INCREMENT |
-| articles | title | VARCHAR(100) | NOT NULL |
-| articles | content | LONGTEXT | NOT NULL |
-| articles | author_id | BIGINT | NULL 허용, FK → members.id, ON DELETE RESTRICT |
-
-현재 Article 엔티티에는 author_id 매핑이 없다. 목표 구조와 실제 구현을 구분한다.
+초기화 이전 DDL은 [기존 schema.sql](https://github.com/guseoh/large-scale-board/blob/c16a525fe0355d2a2c249a401525f71e98341f29/src/main/resources/schema.sql)에서 확인할 수 있다.
 
 ## 목표 ERD
 
@@ -151,5 +125,5 @@ erDiagram
 - 회원 탈퇴 기능은 포함하지 않으며 관련 데이터가 존재하는 회원의 물리 삭제는 제한한다.
 - 좋아요·활성 댓글 수는 초기에는 원본 행을 기준으로 집계한다. 인기글과 검색을 위해 별도 테이블을 미리 생성하지 않는다.
 - 모든 시간은 UTC로 저장한다. API에서는 UTC ISO 8601로 반환한다.
-- 기존 author_id가 NULL인 행은 실제 소유자 확인 또는 별도 데이터 정리 결정 후 NOT NULL로 전환한다. 임의의 회원에게 귀속시키지 않는다.
+- 새 스키마에서 author_id는 NOT NULL이다. 과거 DB를 재사용하는 경우 기존 author_id가 NULL인 행은 실제 소유자 확인 또는 별도 데이터 정리 결정 후 전환한다.
 - 초기 CREATE TABLE과 기존 DB 변경 SQL을 구분한다. 목표 ERD의 추가 컬럼·테이블은 구현 범위에 맞춰 반영한다.

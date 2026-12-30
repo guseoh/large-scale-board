@@ -10,8 +10,7 @@ spring:
       ddl-auto: validate
   sql:
     init:
-      mode: always
-      schema-locations: classpath:schema.sql
+      mode: never
 
 server:
   address: ${SERVER_ADDRESS:127.0.0.1}

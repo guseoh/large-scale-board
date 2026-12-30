@@ -86,9 +86,6 @@ type은 아래 유형 앞에 `urn:large-scale-board:problem:`을 붙인다.
 - 변경 요청의 CSRF 검사가 인증보다 먼저 실패하면 403이 반환될 수 있다. 유효한 CSRF 요청에서 인증이 없으면 401, 인증되었으나 작성자가 아니면 403이다.
 - 500 응답은 내부 메시지를 노출하지 않는다. 서버 로그에 필요한 원인과 요청 추적 정보만 남긴다.
 
-## 현재 개선 대상
+## 구현 상태
 
-- MemberService의 JDI DuplicateRequestException 교체
-- ArticleController에 분산된 ResponseStatusException 및 페이지 범위 오류 통합
-- Bean Validation·JSON 바인딩·인증·인가 실패의 오류 계약 통합
-- 실제 UNIQUE 제약 경합, 예외 매핑, HTTP 상태 및 정보 비노출 검증
+공통 예외 처리와 오류 응답은 아직 구현되지 않았다. 기능 구현과 함께 오류 계약 및 실패 조건을 검증한다.
